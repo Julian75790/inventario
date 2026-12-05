@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Inventario de cannabis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 5c0 10-5 15-14 15"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5C14 8.5 13 8 12 8c-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8m0 8v1.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="nav-in">
+  <div class="brand"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Herbolario Verde</div>
+  <div class="nav-r" id="nav-r" hidden>
+    <button class="who" id="who" type="button" title="Cambiar mi contraseña"><b id="who-name"></b><span id="who-role"></span></button>
+    <button class="btn sm" id="hist-open" type="button" aria-label="Ver movimientos"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span class="bt">Movimientos</span></button>
+    <button class="btn sm" id="usr-open" type="button" data-admin hidden aria-label="Administrar usuarios"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span class="bt">Usuarios</span></button>
+    <button class="btn sm" id="logout" type="button" aria-label="Cerrar sesión"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span class="bt">Salir</span></button>
+    <button class="btn primary" id="add" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Agregar producto</button>
+  </div>
+</div></header>
+
+<section class="login" id="login" hidden>
+  <form class="login-card" id="login-form">
+    <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span>
+    <h2>Iniciar sesión</h2>
+    <p>Ingresa con tu usuario para controlar el inventario.</p>
+    <label>Usuario<input id="l-user" required maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Contraseña<input id="l-pass" type="password" required autocomplete="current-password"></label>
+    <div class="err" id="login-err" role="alert" hidden></div>
+    <button class="btn primary" id="login-go" type="submit">Entrar</button>
+  </form>
+</section>
+
+<div class="wrap" id="app" hidden>
+  <section class="hero">
+    <h1>Inventario</h1>
+    <p>Controla tus productos, variedades y presentaciones, y mira qué conviene reponer.</p>
+  </section>
+
+  <ul class="stats" aria-label="Resumen del inventario">
+    <li class="stat" style="--i:0"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span><span class="lbl">Productos</span><b id="s-count">0</b></li>
+    <li class="stat" style="--i:1"><span class="ico green"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="lbl">Unidades en stock</span><b id="s-units">0</b></li>
+    <li class="stat" style="--i:2"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg></span><span class="lbl">Valor del inventario</span><b id="s-value">$ 0</b></li>
+    <li class="stat" style="--i:3"><span class="ico orange"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></span><span class="lbl">Por reponer</span><b id="s-low">0</b></li>
+  </ul>
+
+  <div class="err" id="err" role="alert" hidden><span id="err-text"></span> Abre esta página desde http://localhost/gestor-inventario/ con Apache y MySQL encendidos en XAMPP.</div>
+
+  <section class="recs" id="recs" aria-labelledby="recs-t" hidden>
+    <div class="recs-head"><span class="ico orange"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><h2 id="recs-t">Recomendaciones de reposición</h2></div>
+    <ul id="recs-list"></ul>
+  </section>
+
+  <main>
+    <div class="tools" role="search">
+      <div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Buscar por nombre, variedad, presentación o SKU" aria-label="Buscar por nombre, variedad, presentación o SKU"></div>
+      <select id="cat" aria-label="Filtrar por categoría"></select>
+      <div class="seg" id="seg" role="group" aria-label="Filtrar por estado">
+        <button type="button" data-s="" aria-pressed="true">Todos</button>
+        <button type="button" data-s="ok" aria-pressed="false">En stock</button>
+        <button type="button" data-s="warn" aria-pressed="false">Stock bajo</button>
+        <button type="button" data-s="bad" aria-pressed="false">Agotado</button>
+      </div>
+    </div>
+
+    <div class="table">
+      <table>
+        <caption hidden>Lista de productos del inventario</caption>
+        <thead><tr id="head">
+          <th scope="col" data-k="name"><button type="button">Producto</button></th>
+          <th scope="col" data-k="cat"><button type="button">Categoría</button></th>
+          <th scope="col" data-k="qty"><button type="button">Cantidad</button></th>
+          <th scope="col" class="plain">Nivel</th>
+          <th scope="col" class="num" data-k="price"><button type="button">Precio</button></th>
+          <th scope="col" class="num" data-k="total"><button type="button">Valor</button></th>
+          <th scope="col" data-k="state"><button type="button">Estado</button></th>
+          <th scope="col" class="plain"><span hidden>Acciones</span></th>
+        </tr></thead>
+        <tbody id="body"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No hay productos con esos filtros. Cambia la búsqueda o agrega un producto nuevo.</div>
+    </div>
+  </main>
+</div>
+
+<!-- Agregar / editar producto -->
+<dialog id="dlg" aria-labelledby="dtitle">
+  <form class="dlg" id="form" method="dialog">
+    <h2 id="dtitle">Agregar producto</h2>
+    <div class="grid">
+      <label class="full">Nombre del producto<input id="f-name" required maxlength="80" autocomplete="off"></label>
+      <label>SKU (opcional)<input id="f-sku" maxlength="30" autocomplete="off"></label>
+      <label>Categoría<input id="f-cat" list="cats" maxlength="30" placeholder="Flores" autocomplete="off"></label>
+      <label>Presentación<input id="f-size" list="sizes" maxlength="10" placeholder="3,5 g" autocomplete="off"></label>
+      <label>Variedad<input id="f-color" list="colors" maxlength="30" placeholder="Híbrida" autocomplete="off"></label>
+      <label class="full">Proveedor (opcional)<input id="f-sup" list="sups" maxlength="80" autocomplete="off"></label>
+      <label>Cantidad en stock<input id="f-qty" type="number" min="0" step="1" required value="0" inputmode="numeric"></label>
+      <label>Avisar cuando queden<input id="f-min" type="number" min="0" step="1" required value="5" inputmode="numeric"></label>
+      <label class="full">Precio por unidad (COP)<input id="f-price" type="number" min="0" step="any" required value="0" inputmode="decimal"></label>
+    </div>
+    <datalist id="cats"></datalist><datalist id="sups"></datalist><datalist id="colors"></datalist>
+    <datalist id="sizes"><option value="1 g"><option value="3,5 g"><option value="7 g"><option value="14 g"><option value="1 ml"><option value="10 ml"><option value="30 ml"><option value="50 ml"><option value="10 uds"><option value="Única"></datalist>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="cancel">Cancelar</button>
+      <button class="btn primary" type="submit">Guardar producto</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Entrada / salida de producto -->
+<dialog id="mv" aria-labelledby="mv-title">
+  <form class="dlg" id="mv-form" method="dialog">
+    <h2 id="mv-title">Registrar entrada</h2>
+    <p class="mv-prod" id="mv-prod"></p>
+    <div class="grid">
+      <label class="full">Cantidad<input id="m-qty" type="number" min="1" step="1" required value="1" inputmode="numeric"></label>
+      <label class="full">Nota (opcional)<input id="m-note" maxlength="120" autocomplete="off"></label>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="mv-cancel">Cancelar</button>
+      <button class="btn primary" id="mv-go" type="submit">Registrar entrada</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Historial de movimientos -->
+<dialog id="hist" class="wide" aria-labelledby="hist-title">
+  <div class="dlg">
+    <div class="hist-head">
+      <h2 id="hist-title">Movimientos</h2>
+      <select id="h-type" aria-label="Filtrar por tipo">
+        <option value="">Todos</option><option value="entrada">Entradas</option><option value="salida">Salidas</option><option value="ajuste">Ajustes</option>
+      </select>
+    </div>
+    <ul class="mv-list" id="h-list"></ul>
+    <div class="dlg-foot"><button type="button" class="btn" id="hist-close">Cerrar</button></div>
+  </div>
+</dialog>
+
+<!-- Usuarios (solo administrador) -->
+<dialog id="usr" class="wide" aria-labelledby="usr-title">
+  <div class="dlg">
+    <h2 id="usr-title">Usuarios</h2>
+    <div id="u-pane">
+      <ul class="mv-list" id="u-list"></ul>
+      <div class="dlg-foot">
+        <button type="button" class="btn" id="usr-close">Cerrar</button>
+        <button type="button" class="btn primary" id="u-new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nuevo usuario</button>
+      </div>
+    </div>
+    <form id="u-form" method="dialog" hidden>
+      <div class="grid">
+        <label class="full">Nombre<input id="u-name" required maxlength="60" autocomplete="off"></label>
+        <label>Usuario<input id="u-user" required maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <label>Contraseña<input id="u-pass" type="password" minlength="6" autocomplete="new-password"></label>
+        <label>Rol<select id="u-role"><option value="empleado">Empleado</option><option value="admin">Administrador</option></select></label>
+        <label class="check"><input id="u-active" type="checkbox" checked>Puede iniciar sesión</label>
+      </div>
+      <p class="hint">El empleado registra entradas, salidas y edita productos. Solo el administrador elimina productos y gestiona usuarios.</p>
+      <div class="dlg-foot">
+        <button type="button" class="btn" id="u-back">Volver</button>
+        <button class="btn primary" type="submit">Guardar usuario</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Mi contraseña -->
+<dialog id="pw" aria-labelledby="pw-title">
+  <form class="dlg" id="pw-form" method="dialog">
+    <h2 id="pw-title">Cambiar mi contraseña</h2>
+    <div class="grid">
+      <label class="full">Contraseña actual<input id="p-old" type="password" required autocomplete="current-password"></label>
+      <label class="full">Contraseña nueva (mínimo 6 caracteres)<input id="p-new" type="password" required minlength="6" autocomplete="new-password"></label>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="pw-cancel">Cancelar</button>
+      <button class="btn primary" type="submit">Guardar contraseña</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Eliminar producto -->
+<dialog id="del" aria-labelledby="del-title">
+  <div class="dlg">
+    <h2 id="del-title">Eliminar producto</h2>
+    <p id="del-text"></p>
+    <div class="dlg-foot">
+      <button class="btn" id="del-no">Cancelar</button>
+      <button class="btn danger" id="del-yes">Eliminar producto</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js" defer></script>
+</body>
+</html>
